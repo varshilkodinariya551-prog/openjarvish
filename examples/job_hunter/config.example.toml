@@ -1,0 +1,85 @@
+# Job Hunter config. `python job_hunter.py init` copies this to
+# ~/.openjarvis/job_hunter/config.toml. Edit that copy, not this file.
+
+[profile]
+first_name = "Your"
+last_name = "Name"
+email = "you@example.com"
+phone = "+91 90000 00000"
+location = "Bangalore, India"        # where you live; used for scoring + forms
+linkedin = "https://www.linkedin.com/in/your-handle"
+github = "https://github.com/your-handle"
+website = ""
+current_company = ""
+needs_sponsorship = false            # true if you need a work visa for the job's country
+resume_path = "~/Documents/resume.pdf"   # PDF, DOCX or TXT. This exact file is uploaded.
+
+[search]
+# A job title must contain at least one of these (case-insensitive).
+title_keywords = ["python", "backend", "software engineer", "software developer", "django", "fastapi"]
+# Skip titles containing any of these whole words.
+exclude_title = ["senior", "sr", "staff", "principal", "lead", "manager", "director", "intern"]
+# Skip if the description mentions any of these.
+exclude_description = ["security clearance", "us citizens only"]
+# Job location must contain one of these (empty list = any location).
+# "remote" matches "Remote - US" too; the AI score then penalises region locks.
+locations = ["remote", "india", "bangalore", "bengaluru"]
+# Search terms sent to Remotive / Adzuna.
+queries = ["python developer", "backend engineer"]
+# Free text the AI uses when scoring.
+preferences = "Early-career (0-3 years) backend/Python roles. Prefer product companies."
+
+[sources]
+# Greenhouse board tokens: the "stripe" in boards.greenhouse.io/stripe.
+# Find one by opening a company's careers page and looking for greenhouse.io in a job link.
+greenhouse_boards = ["stripe", "airbnb", "figma", "discord", "gitlab", "cloudflare", "databricks", "coinbase", "dropbox", "robinhood"]
+# Lever company slugs: the "palantir" in jobs.lever.co/palantir.
+lever_companies = ["palantir", "spotify", "kraken", "zoox", "whoop", "wealthsimple", "outreach"]
+remoteok = true
+remotive = true
+
+[sources.adzuna]
+# Free key: https://developer.adzuna.com/  (country codes: in, us, gb, ca, au, de, ...)
+enabled = false
+app_id = ""
+app_key = ""
+country = "in"
+where = ""
+
+[llm]
+model = "qwen3:8b"                   # any Ollama model; `ollama pull qwen3:8b`
+engine = "ollama"
+ollama_url = "http://localhost:11434"
+use_jarvis_sdk = true                # route through OpenJarvis if installed
+
+[apply]
+auto_submit = false                  # SAFETY: false = fill forms + screenshot only. Set true to really submit.
+min_score = 75                       # only apply to jobs scored >= this (0-100)
+max_per_day = 10                     # hard cap on real submissions per day
+max_per_company_per_month = 2        # don't spam one employer
+max_score_per_run = 60               # LLM scoring is slow locally; cap per run
+delay_seconds = [30, 90]             # random pause between submissions
+headless = false                     # true = no visible browser window
+llm_answers = true                   # let the AI answer required custom questions it's confident about
+slow_mo_ms = 60
+
+# Answers to common screening questions. If a form question CONTAINS the key
+# (case-insensitive), this answer is used. The longest matching key wins.
+# For dropdown/radio questions the answer must match an option's text.
+[answers]
+"authorized to work" = "Yes"
+"legally authorized" = "Yes"
+"require sponsorship" = "No"
+"require visa" = "No"
+"sponsorship" = "No"
+# Careful with generic keys: "years of experience" would also answer
+# "years of experience with Kubernetes". Prefer specific keys like:
+# "total years of professional experience" = "2"
+"notice period" = "Immediately available"
+"earliest start" = "Immediately"
+"salary expectation" = "Open to discussion, in line with market rate"
+"expected salary" = "Open to discussion, in line with market rate"
+"how did you hear" = "Company careers page"
+"willing to relocate" = "Yes"
+"previously worked" = "No"
+"previously employed" = "No"
